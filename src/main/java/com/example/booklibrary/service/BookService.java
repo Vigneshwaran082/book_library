@@ -3,6 +3,7 @@ package com.example.booklibrary.service;
 import com.example.booklibrary.model.Book;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
+import com.opencsv.exceptions.CsvValidationException;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
@@ -48,7 +49,7 @@ public class BookService {
                 );
                 books.add(book);
             }
-        } catch (IOException e) {
+        } catch (IOException | CsvValidationException e) {
             throw new RuntimeException("Error reading CSV file", e);
         }
         return books;
