@@ -103,7 +103,7 @@ public class BookService {
                         book.getId().toString(),
                         book.getBookName(),
                         book.getAuthor(),
-                        book.getPrice().toString()
+                        book.getPrice() != null ? book.getPrice().toString():new String("0.0")
                 };
                 writer.writeNext(record);
             }
